@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules/
+dist/
+backend/static/
+backend/data/turtle_soup.db
+backend/.env
+.env
+*.db
+.DS_Store

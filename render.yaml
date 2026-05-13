@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: turtle-soup
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.deepseek.com
+      - key: OPENAI_MODEL
+        value: deepseek-v4-flash
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./data/turtle_soup.db
